@@ -1,13 +1,13 @@
 import { useEffect, useState, useCallback } from 'react';
 import { AppSettings } from '../types';
-import { THEMES } from '../config/categories';
+import { applyLlnTheme, getSavedLlnTheme, LlnThemeId } from '../lib/theme-manager';
 
 const STORAGE_KEY = 'lexiflow_settings_v1';
 
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'navy',
   darkMode: false,
-  themePreset: 'indigo',
+  themePreset: 'obsidian' as any,
   accent: 'en-US',
   keepSession: true,
   lastSession: '',
@@ -23,13 +23,14 @@ const DEFAULT_SETTINGS: AppSettings = {
 function loadInitialSettings(): AppSettings {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_SETTINGS;
+    const savedTheme = getSavedLlnTheme();
+    if (!raw) return { ...DEFAULT_SETTINGS, themePreset: savedTheme as any };
     const parsed = JSON.parse(raw) as Partial<AppSettings>;
     const merged: AppSettings = {
       ...DEFAULT_SETTINGS,
-      ...parsed
+      ...parsed,
+      themePreset: (parsed.themePreset || savedTheme) as any
     };
-    // اگر کاربر قبلاً Supabase تنظیم کرده و هنوز گوگل شیت ست نکرده، همان را حفظ کن
     if (!parsed.syncProvider && parsed.supabaseUrl && parsed.supabaseAnonKey && !parsed.sheetsWebAppUrl) {
       merged.syncProvider = 'supabase';
     }
@@ -50,18 +51,22 @@ export function useSettings() {
       } catch {
         // ignore storage quota errors
       }
+      if (patch.themePreset) {
+        applyLlnTheme(patch.themePreset as LlnThemeId, true);
+      }
       return next;
     });
   }, []);
 
   useEffect(() => {
     const root = document.documentElement;
-    const t = THEMES[settings.theme] || THEMES.navy;
-    root.style.setProperty('--brand-rgb', t.brandRgb);
-    root.style.setProperty('--brand-soft-rgb', settings.darkMode ? '30 58 138' : t.softRgb);
-    root.style.setProperty('--brand-hover-rgb', t.hoverRgb);
+    const activeTheme = (settings.themePreset || getSavedLlnTheme()) as LlnThemeId;
+    applyLlnTheme(activeTheme, true);
 
-    if (settings.darkMode) {
+    const isLightTheme = activeTheme === 'paper' || activeTheme === 'nordic' || activeTheme === 'brutalist';
+    const shouldBeDark = settings.darkMode && !isLightTheme ? true : !isLightTheme && settings.darkMode;
+
+    if (shouldBeDark) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
@@ -69,9 +74,10 @@ export function useSettings() {
 
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', settings.darkMode ? '#0f172a' : t.brand);
+      const bg = getComputedStyle(root).getPropertyValue('--surface-bg').trim();
+      if (bg) metaTheme.setAttribute('content', bg);
     }
-  }, [settings.theme, settings.darkMode]);
+  }, [settings.themePreset, settings.darkMode]);
 
   return { settings, updateSettings };
 }

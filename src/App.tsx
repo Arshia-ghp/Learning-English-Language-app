@@ -4,6 +4,7 @@ import { User } from '@supabase/supabase-js';
 import { db, healDatabaseFromMirrorIfEmpty } from './db/database';
 import { NotebookEntry, TabId, ToastMessage } from './types';
 import { useSettings } from './hooks/useSettings';
+import { applyLlnTheme, getSavedLlnTheme, LlnThemeId } from './lib/theme-manager';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { isEntryDue } from './lib/fsrs';
 import { getCloudUser, syncWithSupabase } from './lib/sync';
@@ -19,9 +20,10 @@ import { SettingsView } from './components/SettingsView';
 export default function App() {
   const { settings, updateSettings } = useSettings();
   useEffect(() => {
-    const rootEl = document.documentElement;
-    rootEl.classList.toggle('dark', Boolean(settings.darkMode));
-    rootEl.setAttribute('data-theme', settings.themePreset || 'indigo');
+    const themeId = (settings.themePreset || getSavedLlnTheme()) as LlnThemeId;
+    applyLlnTheme(themeId, true);
+    const isLight = themeId === 'paper' || themeId === 'nordic' || themeId === 'brutalist';
+    document.documentElement.classList.toggle('dark', !isLight && Boolean(settings.darkMode));
   }, [settings.darkMode, settings.themePreset]);
 
   const online = useOnlineStatus();

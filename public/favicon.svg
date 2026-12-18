@@ -1,15 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#17365d"/>
-      <stop offset="100%" stop-color="#0f5c6e"/>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="loopGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#g)"/>
-  <path d="M31 20 L13 17 V45 L31 48 Z" fill="#ffffff"/>
-  <path d="M33 20 L51 17 V45 L33 48 Z" fill="#dbeafe"/>
-  <rect x="17" y="25" width="10" height="2.6" rx="1.3" fill="#17365d"/>
-  <rect x="17" y="31" width="10" height="2.6" rx="1.3" fill="#17365d"/>
-  <rect x="17" y="37" width="7" height="2.6" rx="1.3" fill="#17365d"/>
-  <path d="M42 24 L44 29.5 L49.5 31.5 L44 33.5 L42 39 L40 33.5 L34.5 31.5 L40 29.5 Z" fill="#10b981"/>
+  <rect width="512" height="512" rx="116" fill="url(#bgGrad)"/>
+  <!-- Open Notebook -->
+  <path d="M116 152c0-16 14-28 30-28h86c12 0 24 8 24 20v224c0-10-10-18-22-18h-88c-16 0-30-12-30-28V152z" fill="#f8fafc" opacity="0.95"/>
+  <path d="M396 152c0-16-14-28-30-28h-86c-12 0-24 8-24 20v224c0-10 10-18 22-18h88c16 0 30-12 30-28V152z" fill="#e2e8f0" opacity="0.95"/>
+  <!-- A Glyph on left page -->
+  <path d="M182 296l28-88h14l28 88h-17l-7-23h-28l-7 23h-17zm24-36h20l-10-33-10 33z" fill="#1e1b4b"/>
+  <!-- Persian / Farsi line lines on right page -->
+  <rect x="292" y="218" width="68" height="12" rx="6" fill="#0f766e"/>
+  <rect x="304" y="248" width="56" height="12" rx="6" fill="#475569"/>
+  <rect x="292" y="278" width="68" height="12" rx="6" fill="#475569"/>
+  <!-- Spaced-repetition recall loop arrow -->
+  <path d="M150 388c42 36 104 46 168 24 38-13 68-37 86-66" fill="none" stroke="url(#loopGrad)" stroke-width="22" stroke-linecap="round"/>
+  <polygon points="418,322 426,374 376,356" fill="#60a5fa"/>
 </svg>

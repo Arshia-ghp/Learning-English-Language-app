@@ -17,6 +17,7 @@ import {
 import { User } from '@supabase/supabase-js';
 import { AppSettings, CategoryId, SyncProvider, ThemeId } from '../types';
 import { CATEGORIES, THEMES } from '../config/categories';
+import { LLN_THEMES, applyLlnTheme, LlnThemeId } from '../lib/theme-manager';
 import { cloudSignIn, cloudSignOut, cloudSignUp, resolveSupabaseConfig } from '../lib/sync';
 import { markAllLocalPending } from '../lib/sheetsSync';
 import {
@@ -581,6 +582,43 @@ export function SettingsView({
           ))}
         </div>
       </div>
-</div>
+
+      <div className="lln-themed-card p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between">
+          <div>
+            <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              سیستم ۱۰ تم واقعی LLN (سطح، حاشیه، سایه و حرکت)
+            </h2>
+            <p className="text-[11px] text-slate-500 dark:text-slate-400">
+              هر تم ظاهر کارت‌ها، دکمه‌ها و کنتراست را به‌صورت زنده تغییر می‌دهد
+            </p>
+          </div>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+          {LLN_THEMES.map((t) => {
+            const active = (settings.themePreset as string) === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  applyLlnTheme(t.id as LlnThemeId, true);
+                  onUpdateSettings({ themePreset: t.id as any, darkMode: t.mode === 'dark' });
+                }}
+                className={`lln-themed-btn px-3 py-2.5 border text-right transition ${
+                  active
+                    ? 'btn-brand border-transparent font-extrabold'
+                    : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-semibold'
+                }`}
+              >
+                <div className="truncate">{t.nameFa}</div>
+                <div className="text-[10px] opacity-75">{t.tag}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+    </div>
   );
 }

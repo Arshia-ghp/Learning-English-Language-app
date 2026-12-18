@@ -233,3 +233,49 @@
 .lln-themed-btn:active {
   transform: var(--lln-press-transform);
 }
+
+/* اعمال خودکار استایل تم روی کارت‌ها و دکمه‌های اصلی */
+:root[data-theme="paper"] .bg-white,
+:root[data-theme="paper"] .dark\:bg-slate-900,
+:root[data-theme="nordic"] .bg-white,
+:root[data-theme="nordic"] .dark\:bg-slate-900,
+:root[data-theme="brutalist"] .bg-white,
+:root[data-theme="brutalist"] .dark\:bg-slate-900,
+:root[data-theme="obsidian"] .bg-white,
+:root[data-theme="obsidian"] .dark\:bg-slate-900,
+:root[data-theme="glass"] .bg-white,
+:root[data-theme="glass"] .dark\:bg-slate-900,
+:root[data-theme="terminal"] .bg-white,
+:root[data-theme="terminal"] .dark\:bg-slate-900,
+:root[data-theme="sunset"] .bg-white,
+:root[data-theme="sunset"] .dark\:bg-slate-900,
+:root[data-theme="contrast"] .bg-white,
+:root[data-theme="contrast"] .dark\:bg-slate-900,
+:root[data-theme="botanical"] .bg-white,
+:root[data-theme="botanical"] .dark\:bg-slate-900,
+:root[data-theme="arcade"] .bg-white,
+:root[data-theme="arcade"] .dark\:bg-slate-900 {
+  background-color: var(--lln-surface-card) !important;
+  border-color: var(--lln-border-color) !important;
+  border-width: var(--lln-border-width) !important;
+  border-style: var(--lln-border-style) !important;
+  border-radius: var(--lln-radius-card) !important;
+  box-shadow: var(--lln-shadow-card) !important;
+  backdrop-filter: var(--lln-surface-blur);
+}
+
+:root[data-theme="paper"] body,
+:root[data-theme="nordic"] body,
+:root[data-theme="brutalist"] body {
+  color: #1e293b;
+}
+
+:root[data-theme="obsidian"] body,
+:root[data-theme="glass"] body,
+:root[data-theme="terminal"] body,
+:root[data-theme="sunset"] body,
+:root[data-theme="contrast"] body,
+:root[data-theme="botanical"] body,
+:root[data-theme="arcade"] body {
+  color: #f1f5f9;
+}
