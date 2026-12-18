@@ -19,12 +19,14 @@ import { SettingsView } from './components/SettingsView';
 
 export default function App() {
   const { settings, updateSettings } = useSettings();
-  useEffect(() => {
-    const themeId = (settings.themePreset || getSavedLlnTheme()) as LlnThemeId;
-    applyLlnTheme(themeId, true);
-    const isLight = themeId === 'paper' || themeId === 'nordic' || themeId === 'brutalist';
-    document.documentElement.classList.toggle('dark', !isLight && Boolean(settings.darkMode));
-  }, [settings.darkMode, settings.themePreset]);
+ import { applyLlnTheme, getSavedLlnTheme, LlnThemeId } from './lib/theme-manager';
+
+useEffect(() => {
+  const saved = getSavedLlnTheme();
+  const themeId = ((settings.themePreset as LlnThemeId) || saved.theme) as LlnThemeId;
+  const mode = settings.darkMode ? 'dark' : 'light';
+  applyLlnTheme(themeId, mode, true);
+}, [settings.darkMode, settings.themePreset]);
 
   const online = useOnlineStatus();
 
