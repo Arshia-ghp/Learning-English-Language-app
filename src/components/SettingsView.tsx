@@ -545,7 +545,7 @@ export function SettingsView({
                   active
                     ? {
                         background: 'rgb(var(--brand-rgb))',
-                        color: '#fff',
+                        color: 'var(--brand-fg, #fff)',
                         borderColor: 'transparent'
                       }
                     : {
