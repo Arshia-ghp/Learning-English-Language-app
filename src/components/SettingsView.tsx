@@ -503,13 +503,13 @@ export function SettingsView({
         </div>
       </div>
 
-      {/* 6 تم · حالت روشن/تیره */}
+      {/* ۱۱ تم · حالت روشن/تیره */}
       <div className="lln-themed-card p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-extrabold">تم و حالت نمایش</h2>
             <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              ۶ تم، هر کدام حالت روشن و تیره مستقل
+              ۱۱ تم، هر کدام حالت روشن و تیره مستقل
             </p>
           </div>
           <button
@@ -528,7 +528,10 @@ export function SettingsView({
 
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
           {LLN_THEMES.map((t) => {
-            const active = (settings.themePreset as string) === t.id;
+            const active =
+              (settings.themePreset as string) === t.id ||
+              (typeof document !== 'undefined' &&
+                document.documentElement.getAttribute('data-theme') === t.id);
             return (
               <button
                 key={t.id}
