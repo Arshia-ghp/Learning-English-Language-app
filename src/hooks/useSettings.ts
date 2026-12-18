@@ -7,6 +7,7 @@ const STORAGE_KEY = 'lexiflow_settings_v1';
 const DEFAULT_SETTINGS: AppSettings = {
   theme: 'navy',
   darkMode: false,
+  themePreset: 'indigo',
   accent: 'en-US',
   keepSession: true,
   lastSession: '',

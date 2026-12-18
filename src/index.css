@@ -6,6 +6,9 @@
   --brand-rgb: 79 70 229;
   --brand-soft-rgb: 238 242 255;
   --brand-hover-rgb: 67 56 202;
+  --surface-bg: #f4f6fb;
+  --surface-card: #ffffff;
+  --surface-border: #dce3ee;
   color-scheme: light;
 }
 
@@ -13,54 +16,95 @@
   --brand-rgb: 129 140 248;
   --brand-soft-rgb: 30 41 59;
   --brand-hover-rgb: 165 180 252;
+  --surface-bg: #090d16;
+  --surface-card: #111827;
+  --surface-border: #1f2937;
   color-scheme: dark;
 }
 
+/* 4 رنگ خنثی مدرن */
+[data-theme="slate-neutral"]    { --brand-rgb: 71 85 105;  --brand-soft-rgb: 241 245 249; --brand-hover-rgb: 51 65 85;  --surface-bg: #f3f5f8; }
+[data-theme="stone-neutral"]    { --brand-rgb: 120 113 108; --brand-soft-rgb: 245 245 244; --brand-hover-rgb: 87 83 78;  --surface-bg: #f6f5f3; }
+[data-theme="zinc-neutral"]     { --brand-rgb: 82 82 91;    --brand-soft-rgb: 244 244 245; --brand-hover-rgb: 63 63 70;  --surface-bg: #f4f4f6; }
+[data-theme="graphite-neutral"] { --brand-rgb: 55 65 81;    --brand-soft-rgb: 229 231 235; --brand-hover-rgb: 31 41 55;  --surface-bg: #eef1f5; }
+
+/* 8 پالت رنگی پاستیلی، خنثی رو به روشن و مدرن */
+[data-theme="pastel-mint"]     { --brand-rgb: 16 185 129;  --brand-soft-rgb: 209 250 229; --brand-hover-rgb: 5 150 105;   --surface-bg: #f0fdf9; }
+[data-theme="pastel-lavender"] { --brand-rgb: 139 92 246;  --brand-soft-rgb: 237 233 254; --brand-hover-rgb: 124 58 237;  --surface-bg: #f6f4ff; }
+[data-theme="pastel-peach"]    { --brand-rgb: 249 115 22;  --brand-soft-rgb: 255 237 213; --brand-hover-rgb: 234 88 12;   --surface-bg: #fff8f3; }
+[data-theme="pastel-sky"]      { --brand-rgb: 14 165 233;  --brand-soft-rgb: 224 242 254; --brand-hover-rgb: 2 132 199;   --surface-bg: #f0f9ff; }
+[data-theme="pastel-rose"]     { --brand-rgb: 244 63 94;   --brand-soft-rgb: 255 228 230; --brand-hover-rgb: 225 29 72;   --surface-bg: #fff5f7; }
+[data-theme="pastel-butter"]   { --brand-rgb: 217 119 6;   --brand-soft-rgb: 254 243 199; --brand-hover-rgb: 180 83 9;    --surface-bg: #fffbeb; }
+[data-theme="pastel-sage"]     { --brand-rgb: 101 163 13;  --brand-soft-rgb: 236 252 203; --brand-hover-rgb: 77 124 15;   --surface-bg: #f7fee7; }
+[data-theme="pastel-lilac"]    { --brand-rgb: 192 132 252; --brand-soft-rgb: 243 232 255; --brand-hover-rgb: 168 85 247;  --surface-bg: #faf5ff; }
+
+/* 2 تم دلبخواهی */
+[data-theme="custom-aurora"] { --brand-rgb: 13 148 136; --brand-soft-rgb: 204 251 241; --brand-hover-rgb: 15 118 110; --surface-bg: #f0fdfa; }
+[data-theme="custom-nordic"] { --brand-rgb: 37 99 235;  --brand-soft-rgb: 219 234 254; --brand-hover-rgb: 29 78 216;  --surface-bg: #eff6ff; }
+
+/* تم‌های اصلی اضافه */
+[data-theme="emerald"] { --brand-rgb: 5 150 105;  --brand-soft-rgb: 209 250 229; --brand-hover-rgb: 4 120 87; }
+[data-theme="rose"]    { --brand-rgb: 225 29 72;  --brand-soft-rgb: 255 228 230; --brand-hover-rgb: 190 18 60; }
+[data-theme="amber"]   { --brand-rgb: 217 119 6;  --brand-soft-rgb: 254 243 199; --brand-hover-rgb: 180 83 9; }
+
 @layer base {
   html,
-  body {
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: clip;
     font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
     overscroll-behavior-y: contain;
-    background-color: #f4f6fb;
+    background-color: var(--surface-bg);
     color: #0f172a;
   }
 
   html.dark,
   html.dark body {
-    background-color: #090d16;
+    background-color: var(--surface-bg);
     color: #f8fafc;
   }
 }
 
 .app-shell-bg {
-  background-color: #f4f6fb;
+  background-color: var(--surface-bg);
   background-image:
-    radial-gradient(at 10% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 48%),
-    radial-gradient(at 95% 5%, rgba(14, 165, 233, 0.07) 0px, transparent 45%);
+    radial-gradient(at 10% 0%, rgb(var(--brand-rgb) / 0.11) 0px, transparent 50%),
+    radial-gradient(at 95% 5%, rgb(var(--brand-rgb) / 0.07) 0px, transparent 48%);
 }
 
 html.dark .app-shell-bg {
-  background-color: #090d16;
+  background-color: var(--surface-bg);
   background-image:
-    radial-gradient(at 10% 0%, rgba(99, 102, 241, 0.14) 0px, transparent 48%),
-    radial-gradient(at 95% 100%, rgba(14, 165, 233, 0.09) 0px, transparent 50%);
+    radial-gradient(at 10% 0%, rgb(var(--brand-rgb) / 0.18) 0px, transparent 50%),
+    radial-gradient(at 95% 100%, rgb(var(--brand-rgb) / 0.10) 0px, transparent 52%);
 }
 
-/* کارت‌های اصلی: سفید خالص با کنتراست بالا در لایت، و گرافیتی تیره تمیز در دارک */
 .glass-card {
-  background: #ffffff;
-  border: 1px solid #dce3ee;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
   box-shadow: 0 6px 24px -10px rgba(15, 23, 42, 0.08);
 }
 
 html.dark .glass-card {
-  background: #111827;
-  border: 1px solid #1f2937;
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
   box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.65);
 }
 
-/* فرم‌ها و اینپوت‌ها: خوانایی قطعی در هر دو حالت */
+.btn-brand {
+  background-color: rgb(var(--brand-rgb));
+  color: #ffffff;
+}
+.btn-brand:hover {
+  background-color: rgb(var(--brand-hover-rgb));
+}
+.badge-brand {
+  background-color: rgb(var(--brand-rgb));
+  color: #ffffff;
+}
+
 input[type="text"],
 input[type="password"],
 input[type="email"],
@@ -71,12 +115,7 @@ select {
   background-color: #f8fafc;
   color: #0f172a;
   border-color: #cbd5e1;
-}
-
-input::placeholder,
-textarea::placeholder {
-  color: #64748b;
-  opacity: 1;
+  min-width: 0;
 }
 
 html.dark input[type="text"],
@@ -91,39 +130,15 @@ html.dark select {
   border-color: #334155;
 }
 
-html.dark input::placeholder,
-html.dark textarea::placeholder {
-  color: #94a3b8;
-  opacity: 1;
-}
-
 .btn-3d {
   position: relative;
   transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
 }
-
 .btn-3d:active {
   transform: translateY(1px);
 }
-
-.pb-safe {
-  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
-}
-
 .dir-ltr {
   direction: ltr;
   text-align: left;
   font-family: 'Inter', Arial, sans-serif;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(100, 116, 139, 0.45);
-  border-radius: 9999px;
 }

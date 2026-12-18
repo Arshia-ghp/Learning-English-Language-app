@@ -18,6 +18,12 @@ import { SettingsView } from './components/SettingsView';
 
 export default function App() {
   const { settings, updateSettings } = useSettings();
+  useEffect(() => {
+    const rootEl = document.documentElement;
+    rootEl.classList.toggle('dark', Boolean(settings.darkMode));
+    rootEl.setAttribute('data-theme', settings.themePreset || 'indigo');
+  }, [settings.darkMode, settings.themePreset]);
+
   const online = useOnlineStatus();
 
   const [activeTab, setActiveTab] = useState<TabId>('add');
@@ -164,7 +170,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen app-shell-bg text-slate-900 dark:text-slate-100 transition-colors duration-200">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip app-shell-bg text-slate-900 dark:text-slate-100 transition-colors duration-200">
       <Navigation
         activeTab={activeTab}
         onSelectTab={setActiveTab}

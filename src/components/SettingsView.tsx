@@ -542,6 +542,45 @@ export function SettingsView({
           </div>
         </div>
       </div>
-    </div>
+    
+      <div className="glass-card rounded-2xl p-4 space-y-3">
+        <div className="text-sm font-bold">تم و پالت رنگی برنامه</div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          {[
+            ['indigo', 'نیلی کلاسیک'],
+            ['emerald', 'زمردی'],
+            ['rose', 'رز'],
+            ['amber', 'کهربایی'],
+            ['slate-neutral', 'خنثی اسلیت'],
+            ['stone-neutral', 'خنثی استون'],
+            ['zinc-neutral', 'خنثی زینک'],
+            ['graphite-neutral', 'خنثی گرافیت'],
+            ['pastel-mint', 'پاستل نعنایی'],
+            ['pastel-lavender', 'پاستل اسطوخودوس'],
+            ['pastel-peach', 'پاستل هلویی'],
+            ['pastel-sky', 'پاستل آسمانی'],
+            ['pastel-rose', 'پاستل رز'],
+            ['pastel-butter', 'پاستل کره‌ای'],
+            ['pastel-sage', 'پاستل مریم‌گلی'],
+            ['pastel-lilac', 'پاستل یاسی'],
+            ['custom-aurora', 'دلبخواهی شفق'],
+            ['custom-nordic', 'دلبخواهی نوردیک']
+          ].map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => onUpdateSettings({ themePreset: id as any })}
+              className={`px-3 py-2 rounded-xl border font-semibold transition ${
+                (settings.themePreset || 'indigo') === id
+                  ? 'btn-brand border-transparent'
+                  : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800'
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+</div>
   );
 }

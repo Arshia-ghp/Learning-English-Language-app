@@ -83,6 +83,7 @@ export interface AppSettings {
   supabaseAnonKey: string;
   geminiApiKey: string;
   lastSyncedAt: string | null;
+  themePreset?: ThemePresetId;
 }
 
 export interface ToastMessage {
@@ -90,3 +91,23 @@ export interface ToastMessage {
   type: 'ok' | 'err' | 'info';
   text: string;
 }
+
+export type ThemePresetId =
+  | 'indigo'
+  | 'emerald'
+  | 'rose'
+  | 'amber'
+  | 'slate-neutral'
+  | 'stone-neutral'
+  | 'zinc-neutral'
+  | 'graphite-neutral'
+  | 'pastel-mint'
+  | 'pastel-lavender'
+  | 'pastel-peach'
+  | 'pastel-sky'
+  | 'pastel-rose'
+  | 'pastel-butter'
+  | 'pastel-sage'
+  | 'pastel-lilac'
+  | 'custom-aurora'
+  | 'custom-nordic';
