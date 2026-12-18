@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { User } from '@supabase/supabase-js';
 import { AppSettings, CategoryId, SyncProvider, ThemeId } from '../types';
-import { CATEGORIES, THEMES } from '../config/categories';
+import { CATEGORIES} from '../config/categories';
 import { LLN_THEMES, applyLlnTheme, LlnThemeId } from '../lib/theme-manager';
 import { cloudSignIn, cloudSignOut, cloudSignUp, resolveSupabaseConfig } from '../lib/sync';
 import { markAllLocalPending } from '../lib/sheetsSync';
@@ -148,42 +148,6 @@ export function SettingsView({
 
   return (
     <div className="space-y-4">
-      {/* ظاهر و تم رنگی */}
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
-        <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-          ظاهر و شخصی‌سازی
-        </h2>
-
-        <div>
-          <label className="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">
-            رنگ اصلی پوسته
-          </label>
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {(Object.keys(THEMES) as ThemeId[]).map((id) => {
-              const t = THEMES[id];
-              const active = settings.theme === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => onUpdateSettings({ theme: id })}
-                  className={`flex items-center gap-2 p-2.5 rounded-xl border-2 text-xs font-bold transition ${
-                    active
-                      ? 'border-slate-900 dark:border-white bg-slate-50 dark:bg-slate-800'
-                      : 'border-slate-200 dark:border-slate-800'
-                  }`}
-                >
-                  <span
-                    className="w-5 h-5 rounded-full shrink-0"
-                    style={{ backgroundColor: t.brand }}
-                  />
-                  <span>{t.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </div>
 
       {/* همگام‌سازی ابری بین گوشی و لپ‌تاپ */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
@@ -543,57 +507,57 @@ export function SettingsView({
           </div>
         </div>
       </div>
-    
-      <div className="glass-card rounded-2xl p-4 space-y-3">
-        <div className="text-sm font-bold">تم و پالت رنگی برنامه</div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
-          {[
-            ['indigo', 'نیلی کلاسیک'],
-            ['emerald', 'زمردی'],
-            ['rose', 'رز'],
-            ['amber', 'کهربایی'],
-            ['slate-neutral', 'خنثی اسلیت'],
-            ['stone-neutral', 'خنثی استون'],
-            ['zinc-neutral', 'خنثی زینک'],
-            ['graphite-neutral', 'خنثی گرافیت'],
-            ['pastel-mint', 'پاستل نعنایی'],
-            ['pastel-lavender', 'پاستل اسطوخودوس'],
-            ['pastel-peach', 'پاستل هلویی'],
-            ['pastel-sky', 'پاستل آسمانی'],
-            ['pastel-rose', 'پاستل رز'],
-            ['pastel-butter', 'پاستل کره‌ای'],
-            ['pastel-sage', 'پاستل مریم‌گلی'],
-            ['pastel-lilac', 'پاستل یاسی'],
-            ['custom-aurora', 'دلبخواهی شفق'],
-            ['custom-nordic', 'دلبخواهی نوردیک']
-          ].map(([id, label]) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => onUpdateSettings({ themePreset: id as any })}
-              className={`px-3 py-2 rounded-xl border font-semibold transition ${
-                (settings.themePreset || 'indigo') === id
-                  ? 'btn-brand border-transparent'
-                  : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="lln-themed-card p-4 sm:p-5 space-y-3">
-        <div className="flex items-center justify-between">
+      
+            <div className="lln-themed-card p-4 sm:p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-              سیستم ۱۰ تم واقعی LLN (سطح، حاشیه، سایه و حرکت)
-            </h2>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-              هر تم ظاهر کارت‌ها، دکمه‌ها و کنتراست را به‌صورت زنده تغییر می‌دهد
+            <h2 className="text-sm font-extrabold">تم و حالت نمایش</h2>
+            <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+              ۶ تم، هر کدام حالت روشن و تیره مستقل
             </p>
           </div>
+          <button
+            type="button"
+            onClick={() => onUpdateSettings({ darkMode: !settings.darkMode })}
+            className="lln-themed-btn px-3 py-1.5 text-xs font-bold"
+            style={{
+              background: 'var(--surface-elevated)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--surface-border)',
+            }}
+          >
+            {settings.darkMode ? '☾ تیره' : '☀ روشن'}
+          </button>
         </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs">
+          {LLN_THEMES.map((t) => {
+            const active = (settings.themePreset as string) === t.id;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => {
+                  const mode = settings.darkMode ? 'dark' : 'light';
+                  applyLlnTheme(t.id as LlnThemeId, mode, true);
+                  onUpdateSettings({ themePreset: t.id as any });
+                }}
+                className={`lln-themed-btn px-3 py-2.5 border text-right transition ${
+                  active ? 'font-extrabold' : 'font-semibold'
+                }`}
+                style={
+                  active
+                    ? { background: 'rgb(var(--brand-rgb))', color: '#fff', borderColor: 'transparent' }
+                    : { background: 'var(--surface-elevated)', color: 'var(--text-primary)', borderColor: 'var(--surface-border)' }
+                }
+              >
+                <div className="truncate">{t.nameFa}</div>
+                <div className="text-[10px] opacity-75">{t.tag}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
           {LLN_THEMES.map((t) => {
             const active = (settings.themePreset as string) === t.id;
