@@ -164,7 +164,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0819] bg-gradient-mesh text-slate-100">
+    <div className="min-h-screen app-shell-bg text-slate-900 dark:text-slate-100 transition-colors duration-200">
       <Navigation
         activeTab={activeTab}
         onSelectTab={setActiveTab}

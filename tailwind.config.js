@@ -22,15 +22,11 @@ export default {
         }
       },
       boxShadow: {
-        '3d-sm': '0 2px 0 rgba(255,255,255,0.1) inset, 0 4px 6px -1px rgba(0,0,0,0.5)',
-        '3d': '0 3px 0 rgba(255,255,255,0.15) inset, 0 8px 16px -4px rgba(99, 102, 241, 0.3), 0 4px 12px rgba(0,0,0,0.4)',
-        '3d-cyan': '0 3px 0 rgba(255,255,255,0.2) inset, 0 8px 20px -2px rgba(0, 240, 255, 0.4)',
-        '3d-magenta': '0 3px 0 rgba(255,255,255,0.2) inset, 0 8px 20px -2px rgba(217, 70, 239, 0.4)',
-        glass: 'inset 0 1px 1px rgba(255,255,255,0.15), 0 8px 32px 0 rgba(0,0,0,0.37)'
-      },
-      backgroundImage: {
-        'gradient-mesh':
-          'radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%), radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.15) 0px, transparent 50%), radial-gradient(at 50% 0%, rgba(0, 240, 255, 0.1) 0px, transparent 50%)'
+        '3d-sm': '0 2px 0 rgba(255,255,255,0.12) inset, 0 4px 10px -2px rgba(15,23,42,0.12)',
+        '3d': '0 3px 0 rgba(255,255,255,0.18) inset, 0 10px 22px -6px rgba(79, 70, 229, 0.25)',
+        '3d-cyan': '0 3px 0 rgba(255,255,255,0.25) inset, 0 8px 20px -2px rgba(0, 240, 255, 0.35)',
+        '3d-magenta': '0 3px 0 rgba(255,255,255,0.25) inset, 0 8px 20px -2px rgba(217, 70, 239, 0.35)',
+        glass: 'inset 0 1px 1px rgba(255,255,255,0.7), 0 10px 28px -8px rgba(15, 23, 42, 0.12)'
       }
     }
   },

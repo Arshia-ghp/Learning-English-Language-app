@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --brand-rgb: 99 102 241;
-  --brand-soft-rgb: 232 238 246;
-  --brand-hover-rgb: 79 70 229;
+  --brand-rgb: 79 70 229;
+  --brand-soft-rgb: 238 242 255;
+  --brand-hover-rgb: 67 56 202;
 }
 
 .dark {
@@ -15,49 +15,56 @@
 }
 
 @layer base {
+  html,
   body {
-    background: #0b0819;
-    background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
-      radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.15) 0px, transparent 50%),
-      radial-gradient(at 50% 50%, rgba(0, 240, 255, 0.08) 0px, transparent 55%);
-    background-attachment: fixed;
+    font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: #0b0819;
     color: #f1f5f9;
   }
 }
 
-html,
-body {
-  font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
-  -webkit-tap-highlight-color: transparent;
-  overscroll-behavior-y: contain;
+.app-shell-bg {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.08) 0px, transparent 52%),
+    radial-gradient(at 100% 0%, rgba(14, 165, 233, 0.08) 0px, transparent 50%),
+    radial-gradient(at 80% 100%, rgba(168, 85, 247, 0.06) 0px, transparent 52%);
 }
 
-/* افکت شیشه‌ای سه‌بعدی و کارت‌ها */
+html.dark .app-shell-bg {
+  background-color: #0b0819;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.16) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, rgba(0, 240, 255, 0.08) 0px, transparent 55%);
+}
+
+/* کارت شیشه‌ای: در حالت روشن کاملاً شفاف، سفید و تمیز؛ در حالت شب عمیق و نئونی */
 .glass-card {
-  background: rgba(20, 15, 41, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08);
 }
 
-.glass-card-hover {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+html.dark .glass-card {
+  background: rgba(20, 15, 41, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.45);
 }
 
-.glass-card-hover:hover {
-  transform: translateY(-4px) scale(1.01);
-  border-color: rgba(99, 102, 241, 0.35);
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15),
-    0 15px 30px -5px rgba(99, 102, 241, 0.2),
-    0 0 20px rgba(0, 240, 255, 0.1);
-}
-
-/* دکمه‌های ۳بعدی با کلیک لمسی */
 .btn-3d {
   position: relative;
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  transform: translateY(0);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
 }
 
 .btn-3d:active {
@@ -82,9 +89,6 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.35);
+  background: rgba(148, 163, 184, 0.4);
   border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.6);
 }
