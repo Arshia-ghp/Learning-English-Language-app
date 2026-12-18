@@ -1,281 +1,270 @@
-/* LLN 10-Theme Design System (Surface, Blur, Border, Radius, Elevation, Typography, Motion) */
+/* ============================================================
+   LLN 6-Theme Design System · v2
+   2 Neutral (slate / sand) + 4 Signature (ocean / forest / aurora / rosewood)
+   Every theme has explicit Light & Dark tokens.
+   No pure white (#fff) backgrounds, no pure black (#000) text.
+   ============================================================ */
 
 :root {
   --font-fa: "Vazirmatn", "IRANSansX", system-ui, -apple-system, sans-serif;
   --font-en: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --lln-surface-card: var(--surface-card, #ffffff);
-  --lln-surface-elevated: #f8fafc;
-  --lln-surface-blur: none;
-  --lln-border-width: 1px;
-  --lln-border-style: solid;
-  --lln-border-color: var(--surface-border, #dce3ee);
   --lln-radius-card: 16px;
   --lln-radius-control: 12px;
-  --lln-shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --lln-heading-weight: 700;
-  --lln-heading-tracking: -0.02em;
-  --lln-body-leading: 1.7;
   --lln-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --lln-motion-duration: 180ms;
   --lln-press-transform: scale(0.98);
 }
 
-:root[data-theme="obsidian"] {
-  --brand-rgb: 47 129 247;
-  --brand-soft-rgb: 22 29 41;
-  --brand-hover-rgb: 88 166 255;
-  --surface-bg: #090c10;
-  --surface-card: #0f141c;
-  --surface-border: #263040;
-  --lln-surface-card: #0f141c;
-  --lln-surface-elevated: #161d29;
-  --lln-surface-blur: none;
-  --lln-border-width: 1px;
-  --lln-border-style: solid;
-  --lln-border-color: #263040;
-  --lln-radius-card: 10px;
-  --lln-radius-control: 7px;
-  --lln-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  --lln-heading-weight: 700;
-  --lln-motion-duration: 130ms;
-  --lln-press-transform: translateY(1px);
-}
+/* ---------- 1. SLATE · 中性冷 ---------- */
+:root[data-theme="slate"] {
+  --brand-rgb: 59 130 246;
+  --brand-soft-rgb: 239 246 255;
+  --brand-hover-rgb: 37 99 235;
 
-:root[data-theme="paper"] {
-  --brand-rgb: 124 45 54;
-  --brand-soft-rgb: 244 239 230;
-  --brand-hover-rgb: 153 27 27;
-  --surface-bg: #f4efe6;
-  --surface-card: #fcfaf5;
-  --surface-border: #dfd4c3;
-  --lln-surface-card: #fcfaf5;
-  --lln-surface-elevated: #ffffff;
-  --lln-surface-blur: none;
-  --lln-border-width: 1px;
-  --lln-border-style: solid;
-  --lln-border-color: #dfd4c3;
-  --lln-radius-card: 8px;
-  --lln-radius-control: 6px;
-  --lln-shadow-card: 0 2px 0 #dfd4c3, 0 8px 18px rgba(56, 42, 26, 0.06);
-  --lln-body-leading: 1.85;
-  --lln-press-transform: translateY(1px);
-}
-
-:root[data-theme="glass"] {
-  --brand-rgb: 56 189 248;
-  --brand-soft-rgb: 30 41 59;
-  --brand-hover-rgb: 125 211 252;
-  --surface-bg: #070b14;
-  --surface-card: rgba(255, 255, 255, 0.07);
-  --surface-border: rgba(255, 255, 255, 0.2);
-  --lln-surface-card: rgba(255, 255, 255, 0.07);
-  --lln-surface-elevated: rgba(255, 255, 255, 0.14);
-  --lln-surface-blur: blur(18px);
-  --lln-border-width: 1px;
-  --lln-border-style: solid;
-  --lln-border-color: rgba(255, 255, 255, 0.2);
-  --lln-radius-card: 24px;
-  --lln-radius-control: 16px;
-  --lln-shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 36px rgba(0, 0, 0, 0.35);
-  --lln-press-transform: scale(0.965);
-}
-
-:root[data-theme="brutalist"] {
-  --brand-rgb: 29 78 216;
-  --brand-soft-rgb: 254 240 138;
-  --brand-hover-rgb: 30 64 175;
-  --surface-bg: #f5f2e7;
+  --surface-bg: #f8fafc;
   --surface-card: #ffffff;
-  --surface-border: #111111;
-  --lln-surface-card: #ffffff;
-  --lln-surface-elevated: #fde047;
-  --lln-surface-blur: none;
-  --lln-border-width: 2.5px;
-  --lln-border-style: solid;
-  --lln-border-color: #111111;
-  --lln-radius-card: 4px;
-  --lln-radius-control: 2px;
-  --lln-shadow-card: 5px 5px 0px #111111;
-  --lln-heading-weight: 900;
-  --lln-heading-tracking: -0.03em;
-  --lln-motion-ease: steps(2, end);
-  --lln-motion-duration: 90ms;
-  --lln-press-transform: translate(3px, 3px);
+  --surface-elevated: #f1f5f9;
+  --surface-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+
+  --lln-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+:root[data-theme="slate"][data-mode="dark"] {
+  --brand-rgb: 96 165 250;
+  --brand-soft-rgb: 30 41 59;
+  --brand-hover-rgb: 147 197 253;
+
+  --surface-bg: #0b1220;
+  --surface-card: #111a2c;
+  --surface-elevated: #18243a;
+  --surface-border: #263449;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.04), 0 12px 32px rgba(0,0,0,0.35);
 }
 
-:root[data-theme="nordic"] {
-  --brand-rgb: 59 110 140;
-  --brand-soft-rgb: 226 232 240;
-  --brand-hover-rgb: 44 82 106;
-  --surface-bg: #eef2f6;
-  --surface-card: #f8fafc;
-  --surface-border: rgba(30, 41, 59, 0.12);
-  --lln-surface-card: #f8fafc;
-  --lln-surface-elevated: #e2e8f0;
-  --lln-radius-card: 16px;
-  --lln-radius-control: 12px;
-  --lln-shadow-card: 0 4px 16px rgba(15, 23, 42, 0.04);
-  --lln-press-transform: scale(0.985);
+/* ---------- 2. SAND · 中性暖 / 纸感 ---------- */
+:root[data-theme="sand"] {
+  --brand-rgb: 180 83 9;
+  --brand-soft-rgb: 254 243 199;
+  --brand-hover-rgb: 146 64 14;
+
+  --surface-bg: #f5f0e8;
+  --surface-card: #fcfaf5;
+  --surface-elevated: #ffffff;
+  --surface-border: #e4d9c8;
+  --text-primary: #2c241b;
+  --text-secondary: #6b5e4f;
+  --text-muted: #a89b8a;
+
+  --lln-shadow-card: 0 1px 0 #e4d9c8, 0 8px 20px rgba(56, 42, 26, 0.06);
+  --lln-body-leading: 1.85;
+}
+:root[data-theme="sand"][data-mode="dark"] {
+  --brand-rgb: 217 119 6;
+  --brand-soft-rgb: 52 42 30;
+  --brand-hover-rgb: 245 158 11;
+
+  --surface-bg: #1c1814;
+  --surface-card: #262019;
+  --surface-elevated: #322a20;
+  --surface-border: #3d3328;
+  --text-primary: #e8e0d5;
+  --text-secondary: #b8aa99;
+  --text-muted: #857768;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.03), 0 10px 28px rgba(0,0,0,0.45);
+  --lln-body-leading: 1.85;
 }
 
-:root[data-theme="terminal"] {
-  --brand-rgb: 34 197 94;
-  --brand-soft-rgb: 17 28 22;
-  --brand-hover-rgb: 74 222 128;
-  --surface-bg: #050807;
-  --surface-card: #0b120e;
-  --surface-border: rgba(74, 222, 128, 0.42);
-  --lln-surface-card: #0b120e;
-  --lln-surface-elevated: #111c16;
-  --lln-border-width: 1px;
-  --lln-border-style: dashed;
-  --lln-border-color: rgba(74, 222, 128, 0.42);
-  --lln-radius-card: 0px;
-  --lln-radius-control: 0px;
-  --lln-shadow-card: 0 0 0 1px rgba(34, 197, 94, 0.14);
-  --lln-motion-ease: linear;
-  --lln-motion-duration: 100ms;
-  --lln-press-transform: translateY(1px);
-}
+/* ---------- 3. OCEAN · 平静蓝绿 ---------- */
+:root[data-theme="ocean"] {
+  --brand-rgb: 14 116 144;
+  --brand-soft-rgb: 207 250 254;
+  --brand-hover-rgb: 8 145 178;
 
-:root[data-theme="sunset"] {
-  --brand-rgb: 251 113 133;
-  --brand-soft-rgb: 52 32 40;
-  --brand-hover-rgb: 244 63 94;
-  --surface-bg: #1b1114;
-  --surface-card: #27181e;
-  --surface-border: rgba(251, 113, 133, 0.24);
-  --lln-surface-card: #27181e;
-  --lln-surface-elevated: #342028;
-  --lln-radius-card: 20px;
-  --lln-radius-control: 14px;
-  --lln-shadow-card: 0 10px 26px rgba(0, 0, 0, 0.35);
-  --lln-heading-weight: 800;
-  --lln-motion-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --lln-press-transform: scale(0.96);
-}
+  --surface-bg: #f0f7f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #e6f2f5;
+  --surface-border: #cde3e8;
+  --text-primary: #0c4a6e;
+  --text-secondary: #3b6b82;
+  --text-muted: #7ba0b3;
 
-:root[data-theme="contrast"] {
-  --brand-rgb: 253 224 71;
-  --brand-soft-rgb: 20 20 20;
-  --brand-hover-rgb: 250 204 21;
-  --surface-bg: #000000;
-  --surface-card: #000000;
-  --surface-border: #ffffff;
-  --lln-surface-card: #000000;
-  --lln-surface-elevated: #141414;
-  --lln-border-width: 2px;
-  --lln-border-style: solid;
-  --lln-border-color: #ffffff;
-  --lln-radius-card: 6px;
-  --lln-radius-control: 6px;
-  --lln-shadow-card: none;
-  --lln-motion-duration: 0ms;
-  --lln-press-transform: none;
-}
-
-:root[data-theme="botanical"] {
-  --brand-rgb: 116 180 140;
-  --brand-soft-rgb: 31 51 42;
-  --brand-hover-rgb: 110 231 183;
-  --surface-bg: #101b16;
-  --surface-card: #17261f;
-  --surface-border: rgba(183, 207, 192, 0.2);
-  --lln-surface-card: #17261f;
-  --lln-surface-elevated: #1f332a;
   --lln-radius-card: 18px;
-  --lln-radius-control: 12px;
-  --lln-shadow-card: 0 8px 22px rgba(5, 12, 9, 0.35);
-  --lln-press-transform: scale(0.975);
+  --lln-shadow-card: 0 8px 24px rgba(12, 74, 110, 0.06);
+}
+:root[data-theme="ocean"][data-mode="dark"] {
+  --brand-rgb: 34 211 238;
+  --brand-soft-rgb: 8 51 68;
+  --brand-hover-rgb: 103 232 249;
+
+  --surface-bg: #071e26;
+  --surface-card: #0c2d3a;
+  --surface-elevated: #133d4e;
+  --surface-border: #1b4f63;
+  --text-primary: #e0f2fe;
+  --text-secondary: #93c5d9;
+  --text-muted: #5f8fa3;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.05), 0 14px 34px rgba(0,0,0,0.40);
 }
 
-:root[data-theme="arcade"] {
-  --brand-rgb: 168 85 247;
-  --brand-soft-rgb: 41 33 87;
-  --brand-hover-rgb: 192 132 252;
-  --surface-bg: #14102b;
-  --surface-card: #1e1840;
-  --surface-border: #3b2f7a;
-  --lln-surface-card: #1e1840;
-  --lln-surface-elevated: #292157;
-  --lln-border-width: 2px;
-  --lln-border-style: solid;
-  --lln-border-color: #3b2f7a;
+/* ---------- 4. FOREST · 自然绿 ---------- */
+:root[data-theme="forest"] {
+  --brand-rgb: 45 106 79;
+  --brand-soft-rgb: 220 252 231;
+  --brand-hover-rgb: 27 94 32;
+
+  --surface-bg: #f1f7f2;
+  --surface-card: #ffffff;
+  --surface-elevated: #e8f3ea;
+  --surface-border: #cfe6d4;
+  --text-primary: #1a2e1f;
+  --text-secondary: #4a6b54;
+  --text-muted: #7fa38a;
+
+  --lln-radius-card: 18px;
+  --lln-shadow-card: 0 8px 24px rgba(26, 46, 31, 0.06);
+}
+:root[data-theme="forest"][data-mode="dark"] {
+  --brand-rgb: 82 183 136;
+  --brand-soft-rgb: 15 46 29;
+  --brand-hover-rgb: 110 231 183;
+
+  --surface-bg: #0a1a0f;
+  --surface-card: #122a1a;
+  --surface-elevated: #1a3a24;
+  --surface-border: #254d32;
+  --text-primary: #d8f3dc;
+  --text-secondary: #95c9a8;
+  --text-muted: #5e8f72;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.04), 0 14px 34px rgba(0,0,0,0.42);
+}
+
+/* ---------- 5. AURORA · 现代紫 ---------- */
+:root[data-theme="aurora"] {
+  --brand-rgb: 124 58 237;
+  --brand-soft-rgb: 237 233 254;
+  --brand-hover-rgb: 109 40 217;
+
+  --surface-bg: #f5f3ff;
+  --surface-card: #ffffff;
+  --surface-elevated: #ede9fe;
+  --surface-border: #ddd6fe;
+  --text-primary: #1e1b4b;
+  --text-secondary: #4c4685;
+  --text-muted: #8b84b8;
+
   --lln-radius-card: 20px;
-  --lln-radius-control: 14px;
-  --lln-shadow-card: 0 6px 0 #0c091c, 0 14px 24px rgba(0, 0, 0, 0.4);
-  --lln-heading-weight: 800;
-  --lln-press-transform: translateY(4px);
+  --lln-shadow-card: 0 8px 26px rgba(30, 27, 75, 0.07);
+}
+:root[data-theme="aurora"][data-mode="dark"] {
+  --brand-rgb: 167 139 250;
+  --brand-soft-rgb: 36 28 64;
+  --brand-hover-rgb: 196 181 253;
+
+  --surface-bg: #0f0d1a;
+  --surface-card: #1a162b;
+  --surface-elevated: #241f3a;
+  --surface-border: #322b50;
+  --text-primary: #e9e3ff;
+  --text-secondary: #a79dc9;
+  --text-muted: #6f6491;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.04), 0 14px 36px rgba(0,0,0,0.45);
 }
 
+/* ---------- 6. ROSEWOOD · 暖玫瑰 ---------- */
+:root[data-theme="rosewood"] {
+  --brand-rgb: 190 18 60;
+  --brand-soft-rgb: 255 228 230;
+  --brand-hover-rgb: 159 18 57;
+
+  --surface-bg: #fdf2f2;
+  --surface-card: #ffffff;
+  --surface-elevated: #fde8e8;
+  --surface-border: #f5cfd0;
+  --text-primary: #3b1c1c;
+  --text-secondary: #7a4646;
+  --text-muted: #b07d7d;
+
+  --lln-radius-card: 16px;
+  --lln-shadow-card: 0 8px 24px rgba(59, 28, 28, 0.06);
+  --lln-body-leading: 1.8;
+}
+:root[data-theme="rosewood"][data-mode="dark"] {
+  --brand-rgb: 251 113 133;
+  --brand-soft-rgb: 50 22 26;
+  --brand-hover-rgb: 253 164 175;
+
+  --surface-bg: #1a0e0e;
+  --surface-card: #2a1818;
+  --surface-elevated: #3a2222;
+  --surface-border: #4d2e2e;
+  --text-primary: #fee2e2;
+  --text-secondary: #c99a9a;
+  --text-muted: #8f6464;
+
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,0.04), 0 14px 34px rgba(0,0,0,0.42);
+  --lln-body-leading: 1.8;
+}
+
+/* ============================================================
+   Base application
+   ============================================================ */
 .app-shell-bg {
   background: var(--surface-bg);
+  color: var(--text-primary);
   line-height: var(--lln-body-leading);
-  transition: background var(--lln-motion-duration) var(--lln-motion-ease);
+  transition: background var(--lln-motion-duration) var(--lln-motion-ease),
+              color var(--lln-motion-duration) var(--lln-motion-ease);
 }
 
 .lln-themed-card {
-  background: var(--lln-surface-card);
-  border: var(--lln-border-width) var(--lln-border-style) var(--lln-border-color);
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
   border-radius: var(--lln-radius-card);
   box-shadow: var(--lln-shadow-card);
-  backdrop-filter: var(--lln-surface-blur);
-  transition: transform var(--lln-motion-duration) var(--lln-motion-ease),
-              box-shadow var(--lln-motion-duration) var(--lln-motion-ease);
+  transition: background var(--lln-motion-duration) var(--lln-motion-ease),
+              border-color var(--lln-motion-duration) var(--lln-motion-ease);
 }
 
 .lln-themed-btn {
   border-radius: var(--lln-radius-control);
-  transition: transform var(--lln-motion-duration) var(--lln-motion-ease);
+  transition: transform var(--lln-motion-duration) var(--lln-motion-ease),
+              background-color var(--lln-motion-duration) var(--lln-motion-ease);
 }
 .lln-themed-btn:active {
   transform: var(--lln-press-transform);
 }
 
-/* اعمال خودکار استایل تم روی کارت‌ها و دکمه‌های اصلی */
-:root[data-theme="paper"] .bg-white,
-:root[data-theme="paper"] .dark\:bg-slate-900,
-:root[data-theme="nordic"] .bg-white,
-:root[data-theme="nordic"] .dark\:bg-slate-900,
-:root[data-theme="brutalist"] .bg-white,
-:root[data-theme="brutalist"] .dark\:bg-slate-900,
-:root[data-theme="obsidian"] .bg-white,
-:root[data-theme="obsidian"] .dark\:bg-slate-900,
-:root[data-theme="glass"] .bg-white,
-:root[data-theme="glass"] .dark\:bg-slate-900,
-:root[data-theme="terminal"] .bg-white,
-:root[data-theme="terminal"] .dark\:bg-slate-900,
-:root[data-theme="sunset"] .bg-white,
-:root[data-theme="sunset"] .dark\:bg-slate-900,
-:root[data-theme="contrast"] .bg-white,
-:root[data-theme="contrast"] .dark\:bg-slate-900,
-:root[data-theme="botanical"] .bg-white,
-:root[data-theme="botanical"] .dark\:bg-slate-900,
-:root[data-theme="arcade"] .bg-white,
-:root[data-theme="arcade"] .dark\:bg-slate-900 {
-  background-color: var(--lln-surface-card) !important;
-  border-color: var(--lln-border-color) !important;
-  border-width: var(--lln-border-width) !important;
-  border-style: var(--lln-border-style) !important;
+/* Legacy class bridge — keeps old Tailwind bg-white / bg-slate-900 in sync */
+:root[data-theme] .bg-white,
+:root[data-theme] .dark\:bg-slate-900 {
+  background-color: var(--surface-card) !important;
+  border-color: var(--surface-border) !important;
   border-radius: var(--lln-radius-card) !important;
   box-shadow: var(--lln-shadow-card) !important;
-  backdrop-filter: var(--lln-surface-blur);
 }
 
-:root[data-theme="paper"] body,
-:root[data-theme="nordic"] body,
-:root[data-theme="brutalist"] body {
-  color: #1e293b;
+:root[data-theme] body {
+  color: var(--text-primary);
+  background-color: var(--surface-bg);
 }
 
-:root[data-theme="obsidian"] body,
-:root[data-theme="glass"] body,
-:root[data-theme="terminal"] body,
-:root[data-theme="sunset"] body,
-:root[data-theme="contrast"] body,
-:root[data-theme="botanical"] body,
-:root[data-theme="arcade"] body {
-  color: #f1f5f9;
+/* Inputs */
+:root[data-theme] input,
+:root[data-theme] textarea,
+:root[data-theme] select {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--surface-border);
 }
