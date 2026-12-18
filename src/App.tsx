@@ -19,14 +19,13 @@ import { SettingsView } from './components/SettingsView';
 
 export default function App() {
   const { settings, updateSettings } = useSettings();
- import { applyLlnTheme, getSavedLlnTheme, LlnThemeId } from './lib/theme-manager';
 
-useEffect(() => {
-  const saved = getSavedLlnTheme();
-  const themeId = ((settings.themePreset as LlnThemeId) || saved.theme) as LlnThemeId;
-  const mode = settings.darkMode ? 'dark' : 'light';
-  applyLlnTheme(themeId, mode, true);
-}, [settings.darkMode, settings.themePreset]);
+  useEffect(() => {
+    const saved = getSavedLlnTheme();
+    const themeId = ((settings.themePreset as LlnThemeId) || saved.theme) as LlnThemeId;
+    const mode = settings.darkMode ? 'dark' : 'light';
+    applyLlnTheme(themeId, mode, true);
+  }, [settings.darkMode, settings.themePreset]);
 
   const online = useOnlineStatus();
 
@@ -48,7 +47,6 @@ useEffect(() => {
     toastTimerRef.current = window.setTimeout(() => setToast(null), 4000);
   }, []);
 
-  // خودترمیمی اضطراری حافظه محلی در صورت پاک شدن تصادفی IndexedDB توسط مرورگر موبایل
   useEffect(() => {
     void healDatabaseFromMirrorIfEmpty();
   }, []);
@@ -82,7 +80,6 @@ useEffect(() => {
     return allActiveEntries.filter((e) => isEntryDue(e, nowMs)).length;
   }, [allActiveEntries]);
 
-  // بررسی نشست محلی Supabase (۰ میلی‌ثانیه بدون درخواست شبکه)
   useEffect(() => {
     let active = true;
     if (settings.syncProvider !== 'supabase') {
@@ -143,7 +140,6 @@ useEffect(() => {
     [online, cloudConnected, updateSettings, notify]
   );
 
-  // همگام‌سازی خودکار هنگام باز کردن برنامه و هنگام بازگشت از پس‌زمینه گوشی
   useEffect(() => {
     if (online && cloudConnected) {
       void runSync(true);
