@@ -1,0 +1,67 @@
+{
+  "app": "lln",
+  "version": 1,
+  "storageKey": "lln.theme.v1",
+  "themes": [
+    {
+      "id": "obsidian",
+      "nameFa": "اوبسیدین پرو",
+      "mode": "dark",
+      "tag": "مهندسی"
+    },
+    {
+      "id": "paper",
+      "nameFa": "دفترچه کاغذی",
+      "mode": "light",
+      "tag": "مطالعه"
+    },
+    {
+      "id": "glass",
+      "nameFa": "شیشه‌ای مات",
+      "mode": "dark",
+      "tag": "مدرن"
+    },
+    {
+      "id": "brutalist",
+      "nameFa": "نئو-بروتالیست",
+      "mode": "light",
+      "tag": "جسور"
+    },
+    {
+      "id": "nordic",
+      "nameFa": "مه‌آلود نوردیک",
+      "mode": "light",
+      "tag": "آرام"
+    },
+    {
+      "id": "terminal",
+      "nameFa": "ترمینال سایبری",
+      "mode": "dark",
+      "tag": "شبانه"
+    },
+    {
+      "id": "sunset",
+      "nameFa": "غروب گرم",
+      "mode": "dark",
+      "tag": "مرور"
+    },
+    {
+      "id": "contrast",
+      "nameFa": "کنتراست بالا",
+      "mode": "dark",
+      "tag": "خوانایی"
+    },
+    {
+      "id": "botanical",
+      "nameFa": "آزمایشگاه گیاهی",
+      "mode": "dark",
+      "tag": "تمرکز"
+    },
+    {
+      "id": "arcade",
+      "nameFa": "کارت آرکید",
+      "mode": "dark",
+      "tag": "تمرین"
+    }
+  ]
+}
