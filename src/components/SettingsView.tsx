@@ -15,8 +15,8 @@ import {
   ShieldCheck
 } from 'lucide-react';
 import { User } from '@supabase/supabase-js';
-import { AppSettings, CategoryId, SyncProvider, ThemeId } from '../types';
-import { CATEGORIES} from '../config/categories';
+import { AppSettings, CategoryId, SyncProvider } from '../types';
+import { CATEGORIES } from '../config/categories';
 import { LLN_THEMES, applyLlnTheme, LlnThemeId } from '../lib/theme-manager';
 import { cloudSignIn, cloudSignOut, cloudSignUp, resolveSupabaseConfig } from '../lib/sync';
 import { markAllLocalPending } from '../lib/sheetsSync';
@@ -149,7 +149,7 @@ export function SettingsView({
   return (
     <div className="space-y-4">
 
-      {/* همگام‌سازی ابری بین گوشی و لپ‌تاپ */}
+      {/* همگام‌سازی ابری */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex items-center gap-2">
           <Cloud className="w-5 h-5 text-brand dark:text-blue-400" />
@@ -163,7 +163,6 @@ export function SettingsView({
           </div>
         </div>
 
-        {/* انتخاب روش همگام‌سازی */}
         <div className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-slate-100 dark:bg-slate-800">
           {(
             [
@@ -186,7 +185,6 @@ export function SettingsView({
           ))}
         </div>
 
-        {/* پنل همگام‌سازی مستقیم با گوگل شیت */}
         {settings.syncProvider === 'sheets' && (
           <div className="space-y-3">
             <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11px] text-emerald-800 dark:text-emerald-200 leading-relaxed flex items-start gap-2">
@@ -256,7 +254,6 @@ export function SettingsView({
                     disabled={syncing}
                     onClick={() => void handleForceUploadToSheets()}
                     className="py-2.5 px-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold disabled:opacity-50"
-                    title="ارسال کامل تمام لغات این دستگاه به گوگل شیت"
                   >
                     ارسال کل لغات این دستگاه
                   </button>
@@ -266,7 +263,6 @@ export function SettingsView({
           </div>
         )}
 
-        {/* پنل Supabase */}
         {settings.syncProvider === 'supabase' && (
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -378,7 +374,7 @@ export function SettingsView({
         )}
       </div>
 
-      {/* تنظیمات تکمیل هوشمند AI */}
+      {/* تکمیل هوشمند AI */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-3">
         <div className="flex items-center gap-2">
           <Sparkles className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
@@ -413,7 +409,7 @@ export function SettingsView({
         </div>
       </div>
 
-      {/* بکاپ، خروجی Anki و انتقال از گوگل شیت قبلی */}
+      {/* بکاپ و Anki */}
       <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex items-center gap-2">
           <Database className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
@@ -472,8 +468,7 @@ export function SettingsView({
             انتقال لغات از گوگل شیت قبلی (Import CSV)
           </div>
           <p className="text-[11px] text-slate-500 dark:text-slate-400">
-            در گوگل شیت قبلی از منوی File ➔ Download ➔ CSV خروجی بگیر، دسته مقصد را انتخاب کن و
-            فایل را وارد کن:
+            در گوگل شیت قبلی از منوی File ➔ Download ➔ CSV خروجی بگیر، دسته مقصد را انتخاب کن و فایل را وارد کن:
           </p>
           <div className="flex flex-wrap gap-2">
             <select
@@ -507,8 +502,9 @@ export function SettingsView({
           </div>
         </div>
       </div>
-      
-            <div className="lln-themed-card p-4 sm:p-5 space-y-3">
+
+      {/* 6 تم · حالت روشن/تیره */}
+      <div className="lln-themed-card p-4 sm:p-5 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <div>
             <h2 className="text-sm font-extrabold">تم و حالت نمایش</h2>
@@ -523,7 +519,7 @@ export function SettingsView({
             style={{
               background: 'var(--surface-elevated)',
               color: 'var(--text-primary)',
-              border: '1px solid var(--surface-border)',
+              border: '1px solid var(--surface-border)'
             }}
           >
             {settings.darkMode ? '☾ تیره' : '☀ روشن'}
@@ -547,33 +543,17 @@ export function SettingsView({
                 }`}
                 style={
                   active
-                    ? { background: 'rgb(var(--brand-rgb))', color: '#fff', borderColor: 'transparent' }
-                    : { background: 'var(--surface-elevated)', color: 'var(--text-primary)', borderColor: 'var(--surface-border)' }
+                    ? {
+                        background: 'rgb(var(--brand-rgb))',
+                        color: '#fff',
+                        borderColor: 'transparent'
+                      }
+                    : {
+                        background: 'var(--surface-elevated)',
+                        color: 'var(--text-primary)',
+                        borderColor: 'var(--surface-border)'
+                      }
                 }
-              >
-                <div className="truncate">{t.nameFa}</div>
-                <div className="text-[10px] opacity-75">{t.tag}</div>
-              </button>
-            );
-          })}
-        </div>
-      </div>
-        <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
-          {LLN_THEMES.map((t) => {
-            const active = (settings.themePreset as string) === t.id;
-            return (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => {
-                  applyLlnTheme(t.id as LlnThemeId, true);
-                  onUpdateSettings({ themePreset: t.id as any, darkMode: t.mode === 'dark' });
-                }}
-                className={`lln-themed-btn px-3 py-2.5 border text-right transition ${
-                  active
-                    ? 'btn-brand border-transparent font-extrabold'
-                    : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-800 font-semibold'
-                }`}
               >
                 <div className="truncate">{t.nameFa}</div>
                 <div className="text-[10px] opacity-75">{t.tag}</div>
