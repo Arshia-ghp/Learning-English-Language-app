@@ -1,0 +1,230 @@
+/* LLN 6-Theme System v2 — 2 Neutral + 4 Signature — هر تم دو حالت روشن/تیره */
+
+:root {
+  --font-fa: "Vazirmatn", "IRANSansX", system-ui, -apple-system, sans-serif;
+  --font-en: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --lln-radius-card: 16px;
+  --lln-radius-control: 12px;
+  --lln-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --lln-motion-duration: 180ms;
+  --lln-press-transform: scale(0.98);
+}
+
+/* ========== 1. SLATE — خنثی سرد ========== */
+:root[data-theme="slate"] {
+  --brand-rgb: 59 130 246;
+  --brand-soft-rgb: 239 246 255;
+  --brand-hover-rgb: 37 99 235;
+  --surface-bg: #f8fafc;
+  --surface-card: #ffffff;
+  --surface-elevated: #f1f5f9;
+  --surface-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --lln-shadow-card: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px rgba(15,23,42,.06);
+}
+:root[data-theme="slate"][data-mode="dark"] {
+  --brand-rgb: 96 165 250;
+  --brand-soft-rgb: 30 41 59;
+  --brand-hover-rgb: 147 197 253;
+  --surface-bg: #0b1220;
+  --surface-card: #111a2c;
+  --surface-elevated: #18243a;
+  --surface-border: #263449;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.04), 0 12px 32px rgba(0,0,0,.35);
+}
+
+/* ========== 2. SAND — خنثی گرم / کاغذی ========== */
+:root[data-theme="sand"] {
+  --brand-rgb: 180 83 9;
+  --brand-soft-rgb: 254 243 199;
+  --brand-hover-rgb: 146 64 14;
+  --surface-bg: #f5f0e8;
+  --surface-card: #fcfaf5;
+  --surface-elevated: #ffffff;
+  --surface-border: #e4d9c8;
+  --text-primary: #2c241b;
+  --text-secondary: #6b5e4f;
+  --text-muted: #a89b8a;
+  --lln-shadow-card: 0 1px 0 #e4d9c8, 0 8px 20px rgba(56,42,26,.06);
+  --lln-body-leading: 1.85;
+}
+:root[data-theme="sand"][data-mode="dark"] {
+  --brand-rgb: 217 119 6;
+  --brand-soft-rgb: 52 42 30;
+  --brand-hover-rgb: 245 158 11;
+  --surface-bg: #1c1814;
+  --surface-card: #262019;
+  --surface-elevated: #322a20;
+  --surface-border: #3d3328;
+  --text-primary: #e8e0d5;
+  --text-secondary: #b8aa99;
+  --text-muted: #857768;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.03), 0 10px 28px rgba(0,0,0,.45);
+  --lln-body-leading: 1.85;
+}
+
+/* ========== 3. OCEAN — آرام آبی ========== */
+:root[data-theme="ocean"] {
+  --brand-rgb: 14 116 144;
+  --brand-soft-rgb: 207 250 254;
+  --brand-hover-rgb: 8 145 178;
+  --surface-bg: #f0f7f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #e6f2f5;
+  --surface-border: #cde3e8;
+  --text-primary: #0c4a6e;
+  --text-secondary: #3b6b82;
+  --text-muted: #7ba0b3;
+  --lln-radius-card: 18px;
+  --lln-shadow-card: 0 8px 24px rgba(12,74,110,.06);
+}
+:root[data-theme="ocean"][data-mode="dark"] {
+  --brand-rgb: 34 211 238;
+  --brand-soft-rgb: 8 51 68;
+  --brand-hover-rgb: 103 232 249;
+  --surface-bg: #071e26;
+  --surface-card: #0c2d3a;
+  --surface-elevated: #133d4e;
+  --surface-border: #1b4f63;
+  --text-primary: #e0f2fe;
+  --text-secondary: #93c5d9;
+  --text-muted: #5f8fa3;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.05), 0 14px 34px rgba(0,0,0,.40);
+}
+
+/* ========== 4. FOREST — سبز طبیعی ========== */
+:root[data-theme="forest"] {
+  --brand-rgb: 45 106 79;
+  --brand-soft-rgb: 220 252 231;
+  --brand-hover-rgb: 27 94 32;
+  --surface-bg: #f1f7f2;
+  --surface-card: #ffffff;
+  --surface-elevated: #e8f3ea;
+  --surface-border: #cfe6d4;
+  --text-primary: #1a2e1f;
+  --text-secondary: #4a6b54;
+  --text-muted: #7fa38a;
+  --lln-radius-card: 18px;
+  --lln-shadow-card: 0 8px 24px rgba(26,46,31,.06);
+}
+:root[data-theme="forest"][data-mode="dark"] {
+  --brand-rgb: 82 183 136;
+  --brand-soft-rgb: 15 46 29;
+  --brand-hover-rgb: 110 231 183;
+  --surface-bg: #0a1a0f;
+  --surface-card: #122a1a;
+  --surface-elevated: #1a3a24;
+  --surface-border: #254d32;
+  --text-primary: #d8f3dc;
+  --text-secondary: #95c9a8;
+  --text-muted: #5e8f72;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.42);
+}
+
+/* ========== 5. AURORA — بنفش مدرن ========== */
+:root[data-theme="aurora"] {
+  --brand-rgb: 124 58 237;
+  --brand-soft-rgb: 237 233 254;
+  --brand-hover-rgb: 109 40 217;
+  --surface-bg: #f5f3ff;
+  --surface-card: #ffffff;
+  --surface-elevated: #ede9fe;
+  --surface-border: #ddd6fe;
+  --text-primary: #1e1b4b;
+  --text-secondary: #4c4685;
+  --text-muted: #8b84b8;
+  --lln-radius-card: 20px;
+  --lln-shadow-card: 0 8px 26px rgba(30,27,75,.07);
+}
+:root[data-theme="aurora"][data-mode="dark"] {
+  --brand-rgb: 167 139 250;
+  --brand-soft-rgb: 36 28 64;
+  --brand-hover-rgb: 196 181 253;
+  --surface-bg: #0f0d1a;
+  --surface-card: #1a162b;
+  --surface-elevated: #241f3a;
+  --surface-border: #322b50;
+  --text-primary: #e9e3ff;
+  --text-secondary: #a79dc9;
+  --text-muted: #6f6491;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 36px rgba(0,0,0,.45);
+}
+
+/* ========== 6. ROSEWOOD — رز گرم ========== */
+:root[data-theme="rosewood"] {
+  --brand-rgb: 190 18 60;
+  --brand-soft-rgb: 255 228 230;
+  --brand-hover-rgb: 159 18 57;
+  --surface-bg: #fdf2f2;
+  --surface-card: #ffffff;
+  --surface-elevated: #fde8e8;
+  --surface-border: #f5cfd0;
+  --text-primary: #3b1c1c;
+  --text-secondary: #7a4646;
+  --text-muted: #b07d7d;
+  --lln-radius-card: 16px;
+  --lln-shadow-card: 0 8px 24px rgba(59,28,28,.06);
+  --lln-body-leading: 1.8;
+}
+:root[data-theme="rosewood"][data-mode="dark"] {
+  --brand-rgb: 251 113 133;
+  --brand-soft-rgb: 50 22 26;
+  --brand-hover-rgb: 253 164 175;
+  --surface-bg: #1a0e0e;
+  --surface-card: #2a1818;
+  --surface-elevated: #3a2222;
+  --surface-border: #4d2e2e;
+  --text-primary: #fee2e2;
+  --text-secondary: #c99a9a;
+  --text-muted: #8f6464;
+  --lln-shadow-card: inset 0 1px 0 rgba(255,255,255,.04), 0 14px 34px rgba(0,0,0,.42);
+  --lln-body-leading: 1.8;
+}
+
+/* ========== Base ========== */
+.app-shell-bg {
+  background: var(--surface-bg);
+  color: var(--text-primary);
+  line-height: var(--lln-body-leading, 1.7);
+  transition: background var(--lln-motion-duration) var(--lln-motion-ease),
+              color var(--lln-motion-duration) var(--lln-motion-ease);
+}
+.lln-themed-card {
+  background: var(--surface-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--lln-radius-card);
+  box-shadow: var(--lln-shadow-card);
+  transition: background var(--lln-motion-duration) var(--lln-motion-ease),
+              border-color var(--lln-motion-duration) var(--lln-motion-ease);
+}
+.lln-themed-btn {
+  border-radius: var(--lln-radius-control);
+  transition: transform var(--lln-motion-duration) var(--lln-motion-ease),
+              background-color var(--lln-motion-duration) var(--lln-motion-ease);
+}
+.lln-themed-btn:active { transform: var(--lln-press-transform); }
+
+:root[data-theme] .bg-white,
+:root[data-theme] .dark\:bg-slate-900 {
+  background-color: var(--surface-card) !important;
+  border-color: var(--surface-border) !important;
+  border-radius: var(--lln-radius-card) !important;
+  box-shadow: var(--lln-shadow-card) !important;
+}
+:root[data-theme] body {
+  color: var(--text-primary);
+  background-color: var(--surface-bg);
+}
+:root[data-theme] input,
+:root[data-theme] textarea,
+:root[data-theme] select {
+  background-color: var(--surface-elevated);
+  color: var(--text-primary);
+  border-color: var(--surface-border);
+}
