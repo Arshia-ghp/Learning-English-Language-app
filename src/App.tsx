@@ -4,7 +4,12 @@ import { User } from '@supabase/supabase-js';
 import { db, healDatabaseFromMirrorIfEmpty } from './db/database';
 import { NotebookEntry, TabId, ToastMessage } from './types';
 import { useSettings } from './hooks/useSettings';
-import { applyLlnTheme, getSavedLlnTheme, LlnThemeId } from './lib/theme-manager';
+import {
+  applyLlnTheme,
+  getSavedLlnTheme,
+  isValidLlnTheme,
+  LlnThemeId
+} from './lib/theme-manager';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { isEntryDue } from './lib/fsrs';
 import { getCloudUser, syncWithSupabase } from './lib/sync';
@@ -22,10 +27,16 @@ export default function App() {
 
   useEffect(() => {
     const saved = getSavedLlnTheme();
-    const themeId = ((settings.themePreset as LlnThemeId) || saved.theme) as LlnThemeId;
+    const preset = settings.themePreset;
+    const validPreset = isValidLlnTheme(preset);
+    const themeId: LlnThemeId = validPreset ? preset : saved.theme;
     const mode = settings.darkMode ? 'dark' : 'light';
     applyLlnTheme(themeId, mode, true);
-  }, [settings.darkMode, settings.themePreset]);
+
+    if (!validPreset && settings.themePreset !== themeId) {
+      updateSettings({ themePreset: themeId });
+    }
+  }, [settings.darkMode, settings.themePreset, updateSettings]);
 
   const online = useOnlineStatus();
 
