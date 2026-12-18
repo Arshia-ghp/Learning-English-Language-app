@@ -3,13 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --brand-rgb: 23 54 93;
+  --brand-rgb: 99 102 241;
   --brand-soft-rgb: 232 238 246;
-  --brand-hover-rgb: 16 38 66;
+  --brand-hover-rgb: 79 70 229;
 }
 
 .dark {
-  --brand-soft-rgb: 30 58 138;
+  --brand-rgb: 99 102 241;
+  --brand-soft-rgb: 49 46 129;
+  --brand-hover-rgb: 129 140 248;
+}
+
+@layer base {
+  body {
+    background: #0b0819;
+    background-image: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.15) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgba(0, 240, 255, 0.08) 0px, transparent 55%);
+    background-attachment: fixed;
+    color: #f1f5f9;
+  }
 }
 
 html,
@@ -17,6 +30,38 @@ body {
   font-family: 'Vazirmatn', Tahoma, Arial, sans-serif;
   -webkit-tap-highlight-color: transparent;
   overscroll-behavior-y: contain;
+}
+
+/* افکت شیشه‌ای سه‌بعدی و کارت‌ها */
+.glass-card {
+  background: rgba(20, 15, 41, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1), 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+}
+
+.glass-card-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-4px) scale(1.01);
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.15),
+    0 15px 30px -5px rgba(99, 102, 241, 0.2),
+    0 0 20px rgba(0, 240, 255, 0.1);
+}
+
+/* دکمه‌های ۳بعدی با کلیک لمسی */
+.btn-3d {
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(0);
+}
+
+.btn-3d:active {
+  transform: translateY(2px);
 }
 
 .pb-safe {
@@ -37,9 +82,9 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.45);
+  background: rgba(148, 163, 184, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(100, 116, 139, 0.7);
+  background: rgba(100, 116, 139, 0.6);
 }
